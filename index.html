@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research &amp; Signal Portal</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --border:#e5e7eb; --border-hover:#cbd5e1;
+  --ink:#0f172a; --muted:#64748b; --soft:#f1f5f9;
+  --accent:#e11d48; --accent-soft:#fff1f2;
+  --grn:#15803d; --grn-bg:#f0fdf4; --grn-bdr:#bbf7d0;
+  --red:#dc2626; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --amb:#b45309; --amb-bg:#fffbeb; --amb-bdr:#fde68a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+
+.portal-header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  padding-bottom:20px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);border:1px solid #fecdd3;
+  display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-size:16px}
+.brand h1{margin:0;font-size:22px;font-weight:750;letter-spacing:-0.015em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.hdr-stats{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.6}
+.hdr-stats b{color:var(--ink)}
+
+.cat-section{margin-bottom:28px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.cat-zh{font-size:14.5px;font-weight:700;color:var(--ink)}
+.cat-en{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.cat-cnt{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.card-list{display:flex;flex-direction:column;gap:12px}
+.study-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;
+  display:grid;grid-template-columns:1fr 270px;gap:18px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.study-card:hover{border-color:var(--border-hover);box-shadow:0 4px 14px rgba(15,23,42,.05)}
+@media(max-width:780px){.study-card{grid-template-columns:1fr}}
+
+.card-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card-title{font-size:16.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.card-title:hover{color:#1d4ed8;text-decoration:underline}
+.card-sub{margin-top:4px;font-size:13px;color:var(--muted)}
+
+.fresh-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-fresh{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-bdr)}
+.badge-recent{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.badge-muted{background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.badge-stale{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bdr)}
+
+.info-btn{width:21px;height:21px;border-radius:50%;border:1px solid var(--border-hover);background:#fff;
+  color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.info-btn:hover,.info-btn[aria-expanded="true"]{background:var(--soft);color:var(--ink);border-color:#94a3b8}
+
+.action-line{margin-top:10px;padding:7px 11px;border-radius:8px;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--soft)}
+.action-line.tone-hold{background:var(--grn-bg);color:var(--grn);border-color:var(--grn-bdr)}
+.action-line.tone-entry{background:#dcfce7;color:#14532d;border-color:#4ade80}
+.action-line.tone-warn{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-bdr)}
+.action-line.tone-alert{background:var(--red-bg);color:var(--red);border-color:var(--red-bdr)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11.5px;color:#475569;background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:2px 8px}
+
+.card-note{margin-top:12px;padding:11px 13px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:12.5px;color:#334155}
+.note-meta{margin-top:6px;font-size:11.5px;color:var(--muted)}
+
+.card-right{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.kn-head{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+.kpi-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0;font-size:12.5px}
+.kpi-row:first-of-type{border-top:none;padding-top:0}
+.kpi-k{color:var(--muted)}
+.kpi-v{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.kpi-v.tone-hold,.kpi-v.tone-entry{color:var(--grn)}
+.kpi-v.tone-alert{color:var(--red)}
+.kpi-v.tone-warn{color:var(--amb)}
+
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.subpaths a{color:#475569;text-decoration:none;margin-right:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.subpaths a:hover{text-decoration:underline;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="portal-header">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Research &amp; Signal Portal</h1>
+        <p>Quantitative studies, cycle monitors, and automated daily signal desks.</p>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <div><b>5</b> 份 · <b>3</b> 區</div>
+      <div>Updated 2026-12-19 20:42 HKT</div>
+    </div>
+  </header>
+
+  
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#0d9488"></span>
+            <span class="cat-zh">宏觀與週期</span>
+            <span class="cat-en">MACRO &amp; REGIMES</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">01</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./macro/">Macro Regime &amp; Leading Indicators Radar</a>
+                    <span class="fresh-badge badge-recent" title="As of 2026-12-17">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-macro-0" title="顯示說明與方法" onclick="toggleNote('note-macro-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">US Business Cycle (INDPRO) &amp; Yield Curve (10Y–2Y) Core Pillars · 12 Early-Warning Canaries · Cross-Asset Context</div>
+                  <div class="action-line tone-alert">LATE-CYCLE EXPANSION &amp; CURVE FLATTENING (HEADWIND 0/2) · 2Y−EFFR +0.57%</div>
+                  <div class="tag-row"><span class="tag">Daily · Tue–Sat 06:00 HKT</span><span class="tag">FRED / DBnomics</span><span class="tag">Yahoo Finance</span><span class="tag">Strict PIT</span><span class="tag">Cross-Asset Context</span></div>
+                </div>
+                <div class="card-note" id="note-macro-0" hidden>
+                  <div>Strictly Point-in-Time (PIT) macro regime and turning-point radar tracking US Industrial Production momentum, 10Y–2Y yield curve slope, front-end Fed cut pricing (2Y−EFFR), credit/copper/sector canaries, labor stress (Sahm/ICSA), and global liquidity. Shared context desk for GDX v5, BTC Cycle v3.0, and equity studies — macro research &amp; regime monitoring only, not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-17</b> · Pipeline updated: 2026-12-19 20:41:58 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Macro Regime</span><span class="kpi-v tone-alert">HEADWIND 0/2</span></div><div class="kpi-row"><span class="kpi-k">INDPRO 3M Accel</span><span class="kpi-v tone-alert">+0.87pp (YoY +1.83%)</span></div><div class="kpi-row"><span class="kpi-k">10Y–2Y Slope</span><span class="kpi-v tone-alert">+0.19% (60d -0.06pp)</span></div><div class="kpi-row"><span class="kpi-k">Pivot Canaries</span><span class="kpi-v tone-warn">Growth 6/6 · Curve 0/6</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#d97706"></span>
+            <span class="cat-zh">貴金屬</span>
+            <span class="cat-en">PRECIOUS METALS</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">03</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./gdx/">GDX ICL / ICH Signal Desk &amp; Tradable System v5</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-18">昨日</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gdx-0" title="顯示說明與方法" onclick="toggleNote('note-gdx-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">Primary W3 (Wk SMA 3/10) &amp; Secondary W4 (6w-Low) · Zero-Lookahead Cycle Engine</div>
+                  <div class="action-line tone-hold">ACTIVE POSITION · HOLD 100% LONG (W3 &amp; W4) — No New Entry/Exit Signal Today</div>
+                  <div class="tag-row"><span class="tag">Daily · Tue–Sat 05:45 HKT</span><span class="tag">Yahoo Finance</span><span class="tag">Strictly Causal</span><span class="tag">Primary W3 / Secondary W4</span></div>
+                </div>
+                <div class="card-note" id="note-gdx-0" hidden>
+                  <div>Tracks GDX Intermediate Cycle Lows/Highs (ICL/ICH) using a strictly causal 2-of-4 weekly signal engine gated by cross-asset stress (GDX/GLD &amp; GVZ), 3xATR gap-honest stops, and 10-DMA health monitoring. Auto-refreshed after US market close via GitHub Actions.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-18</b> · Pipeline updated: 2026-12-19 20:41:59 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GDX Close</span><span class="kpi-v">$77.07</span></div><div class="kpi-row"><span class="kpi-k">Posture</span><span class="kpi-v tone-hold">HOLD_LONG</span></div><div class="kpi-row"><span class="kpi-k">Primary W3</span><span class="kpi-v">LONG@81.94(stop=71.5)</span></div><div class="kpi-row"><span class="kpi-k">10-DMA Health</span><span class="kpi-v tone-warn">CAUTION</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./metals-cycles/">Bullion Cycles &amp; Exhaustion Desk (Gold / Silver)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-18">昨日</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-metals-cycles-1" title="顯示說明與方法" onclick="toggleNote('note-metals-cycles-1', this)">i</button>
+                  </div>
+                  <div class="card-sub">COMEX Bressert Cycles (DCL/ICL/YCL) · Stoch(40,10,10) Breaches · GVZ/VXSLV IV Stress · Cross-Metals Confluence</div>
+                  <div class="action-line tone-warn">Gold IC Wk 24.0 (IN FIXED BAND) · Stoch K≤12: Au 9.47 / Ag 4.02 · GC/SI 85.3 (5Y 59%)</div>
+                  <div class="tag-row"><span class="tag">Daily · Tue–Sat 06:15 HKT</span><span class="tag">Yahoo COMEX</span><span class="tag">Cboe VXSLV</span><span class="tag">LBMA 1971 Archive</span><span class="tag">Bilingual</span></div>
+                </div>
+                <div class="card-note" id="note-metals-cycles-1" hidden>
+                  <div>Unified Gold &amp; Silver bullion cycle monitor combining COMEX Bressert timing bands (with frozen 1971–2026 LBMA archive), rare weekly Stoch(40,10,10) K&lt;=12 deep-oversold breaches, tactical GVZ/VXSLV 252d IV stress gauges, and a synced GC=F/SI=F/GDX confluence timeline with Gold/Silver &amp; GDX/GLD ratios. Descriptive research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-18</b> · Pipeline updated: 2026-12-19 20:42:02 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GC=F / SI=F</span><span class="kpi-v">$3,675.1 / $43.10</span></div><div class="kpi-row"><span class="kpi-k">Gold Bressert IC</span><span class="kpi-v tone-warn">Wk 24.0 · In 18–25w Band</span></div><div class="kpi-row"><span class="kpi-k">Stoch(40) K≤12</span><span class="kpi-v tone-warn">Au 9.47 (In) · Ag 4.02 (In)</span></div><div class="kpi-row"><span class="kpi-k">Tactical IV</span><span class="kpi-v">GVZ 55.8% CALM · VXSLV 38.5% CALM</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./gold-valuation/">Secular Gold M2 &amp; Recurring S/R Valuation Model</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-18">昨日</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gold-valuation-2" title="顯示說明與方法" onclick="toggleNote('note-gold-valuation-2', this)">i</button>
+                  </div>
+                  <div class="card-sub">Chris Rutherglen M2 Scaling (1900–2035) · Debt/M2 Equilibrium Roadmap · Figure 6 Recurring S/R Zones</div>
+                  <div class="action-line tone-warn">Upper Secular Band (1.8x–2.5x) · Cycle-High $6,086 · Mid-Cycle $1,783 · Cycle Pos 54%</div>
+                  <div class="tag-row"><span class="tag">Weekly · Sat 08:30 HKT</span><span class="tag">FRED M2SL / TCMDO</span><span class="tag">10Y Real Yield</span><span class="tag">Figure 6 S/R</span><span class="tag">Bilingual</span></div>
+                </div>
+                <div class="card-note" id="note-gold-valuation-2" hidden>
+                  <div>Long-term secular valuation study scaling Gold against US M2 money supply (1.5%/yr supply growth discount), Debt/M2 equilibrium reversion (TCMDO/M2SL -&gt; 2.5x vs 5% baseline), 10Y TIPS real yield, and Figure 6 recurring 3-year MA &amp; Mid-Cycle S/R band intersections. Weekly macro valuation lens only — not tactical trading advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-18</b> · Pipeline updated: 2026-12-19 20:42 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Gold Spot (GC=F)</span><span class="kpi-v">$3,677.90</span></div><div class="kpi-row"><span class="kpi-k">Gold / Mid-Cycle</span><span class="kpi-v tone-warn">2.06x spot / 2.48x avg</span></div><div class="kpi-row"><span class="kpi-k">Gold / 3yr MA</span><span class="kpi-v">1.08x ($3,401 MA3)</span></div><div class="kpi-row"><span class="kpi-k">Debt / M2 · Real Yld</span><span class="kpi-v">5.12x · +2.86%</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#2563eb"></span>
+            <span class="cat-zh">加密資產 / 週期</span>
+            <span class="cat-en">CRYPTO &amp; CYCLES</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">01</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./btc-cycle/">BTC Cycle Timing System Review v3.1</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-18">昨日</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-btc-cycle-0" title="顯示說明與方法" onclick="toggleNote('note-btc-cycle-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">5-Vote Dual-Leg Continuous Scoring (BottomScore − TopScore) · 350DMA Golden Ratio · 0%-Repaint Turn Strip · 33 Panels</div>
+                  <div class="action-line tone-entry">Phase: Green Accumulation · Core 5 Votes: 4 Bottom / 1 Transition / 0 Mid / 0 Top</div>
+                  <div class="tag-row"><span class="tag">Daily · 09:00 HKT</span><span class="tag">CoinMetrics</span><span class="tag">BGeometrics LTH</span><span class="tag">FRED Net Liq / DXY</span><span class="tag">0% Repaint</span><span class="tag">Bilingual</span></div>
+                </div>
+                <div class="card-note" id="note-btc-cycle-0" hidden>
+                  <div>Descriptive BTC 4-year cycle framework using 5 core CoinMetrics votes (A4, B1, B4, B5, N9; core score identical to v3.0) with 0 embargo and 0% live-day repaint, open-formula 350DMA Golden Ratio overlay, 0%-repaint Capitulation/Turn Confirmation strip (Daily RSI + closed Monthly AroonOsc/RSI), lagged SOPR 30D EMA (N10), 155d+ LTH Supply Share (N16), and 5 macro liquidity panels (DXY, M2SL, INDPRO, DFII10, Fed Net Liquidity). Research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-18</b> · Pipeline updated: 2026-12-19T20:40:50+08:00</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">BTC Close</span><span class="kpi-v">$45,730</span></div><div class="kpi-row"><span class="kpi-k">v3.1 NetScore</span><span class="kpi-v tone-entry">+86.7 (pct 94%)</span></div><div class="kpi-row"><span class="kpi-k">Bottom / Top</span><span class="kpi-v">86.7 / 0.0</span></div><div class="kpi-row"><span class="kpi-k">4Y Phase</span><span class="kpi-v">Green Accumulation</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+
+  <footer>
+    <div class="subpaths">SUBPATHS: <a href="./macro/">/macro/</a><a href="./gdx/">/gdx/</a><a href="./metals-cycles/">/metals-cycles/</a><a href="./gold-valuation/">/gold-valuation/</a><a href="./btc-cycle/">/btc-cycle/</a></div>
+    <div>[STALE] = &gt;90 days · For personal research and systematic tracking only. Not investment advice.</div>
+  </footer>
+</div>
+<script>
+function toggleNote(id, btn){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var open = el.hasAttribute("hidden");
+  if(open){ el.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); }
+  else{ el.setAttribute("hidden",""); btn.setAttribute("aria-expanded","false"); }
+}
+</script>
+</body>
+</html>
