@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research &amp; Signal Portal</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --border:#e5e7eb; --border-hover:#cbd5e1;
+  --ink:#0f172a; --muted:#64748b; --soft:#f1f5f9;
+  --accent:#e11d48; --accent-soft:#fff1f2;
+  --grn:#15803d; --grn-bg:#f0fdf4; --grn-bdr:#bbf7d0;
+  --red:#dc2626; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --amb:#b45309; --amb-bg:#fffbeb; --amb-bdr:#fde68a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+
+.portal-header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  padding-bottom:20px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);border:1px solid #fecdd3;
+  display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-size:16px}
+.brand h1{margin:0;font-size:22px;font-weight:750;letter-spacing:-0.015em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.hdr-stats{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.6}
+.hdr-stats b{color:var(--ink)}
+
+.cat-section{margin-bottom:28px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.cat-zh{font-size:14.5px;font-weight:700;color:var(--ink)}
+.cat-en{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.cat-cnt{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.card-list{display:flex;flex-direction:column;gap:12px}
+.study-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;
+  display:grid;grid-template-columns:1fr 270px;gap:18px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.study-card:hover{border-color:var(--border-hover);box-shadow:0 4px 14px rgba(15,23,42,.05)}
+@media(max-width:780px){.study-card{grid-template-columns:1fr}}
+
+.card-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card-title{font-size:16.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.card-title:hover{color:#1d4ed8;text-decoration:underline}
+.card-sub{margin-top:4px;font-size:13px;color:var(--muted)}
+
+.fresh-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-fresh{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-bdr)}
+.badge-recent{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.badge-warn{background:var(--amb-bg);color:var(--amb);border:1px solid var(--amb-bdr)}
+.badge-muted{background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.badge-stale{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bdr)}
+
+.info-btn{width:21px;height:21px;border-radius:50%;border:1px solid var(--border-hover);background:#fff;
+  color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.info-btn:hover,.info-btn[aria-expanded="true"]{background:var(--soft);color:var(--ink);border-color:#94a3b8}
+
+.action-line{margin-top:10px;padding:7px 11px;border-radius:8px;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--soft)}
+.action-line.tone-hold{background:var(--grn-bg);color:var(--grn);border-color:var(--grn-bdr)}
+.action-line.tone-entry{background:#dcfce7;color:#14532d;border-color:#4ade80}
+.action-line.tone-warn{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-bdr)}
+.action-line.tone-alert{background:var(--red-bg);color:var(--red);border-color:var(--red-bdr)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11.5px;color:#475569;background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:2px 8px}
+.sched-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--border);font-size:11.8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sched-item b{color:#334155;font-weight:600}
+.sched-sep{color:#cbd5e1}
+
+.card-note{margin-top:12px;padding:11px 13px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:12.5px;color:#334155}
+.note-meta{margin-top:6px;font-size:11.5px;color:var(--muted)}
+
+.card-right{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.kn-head{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+.kpi-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0;font-size:12.5px}
+.kpi-row:first-of-type{border-top:none;padding-top:0}
+.kpi-k{color:var(--muted)}
+.kpi-v{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.kpi-v.tone-hold,.kpi-v.tone-entry{color:var(--grn)}
+.kpi-v.tone-alert{color:var(--red)}
+.kpi-v.tone-warn{color:var(--amb)}
+
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.subpaths a{color:#475569;text-decoration:none;margin-right:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.subpaths a:hover{text-decoration:underline;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="portal-header">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Research &amp; Signal Portal</h1>
+        <p>Quantitative studies, cycle monitors, and automated daily signal desks.</p>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <div><b>12</b> 份 · <b>6</b> 區</div>
+      <div>Updated 2026-12-26 14:40 HKT</div>
+    </div>
+  </header>
+
+  
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#d97706"></span>
+            <span class="cat-zh">貴金屬</span>
+            <span class="cat-en">PRECIOUS METALS</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">03</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./gdx/">GDX ICL / ICH Signal Desk &amp; Tradable System v5</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gdx-0" title="顯示說明與方法" onclick="toggleNote('note-gdx-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">Primary W3 (Wk SMA 3/10) &amp; Secondary W4 (6w-Low) · Zero-Lookahead Cycle Engine</div>
+                  <div class="action-line tone-hold">ACTIVE POSITION · HOLD 100% LONG (W3 &amp; W4) — No New Entry/Exit Signal Today</div>
+                  <div class="tag-row"><span class="tag">Yahoo Finance</span><span class="tag">Strictly Causal</span><span class="tag">Primary W3 / Secondary W4</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 05:45 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-29 05:45 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 05:46 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-gdx-0" hidden>
+                  <div>Tracks GDX Intermediate Cycle Lows/Highs (ICL/ICH) using a strictly causal 2-of-4 weekly signal engine gated by cross-asset stress (GDX/GLD &amp; GVZ), 3xATR gap-honest stops, and 10-DMA health monitoring. Auto-refreshed after US market close via GitHub Actions.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:38:56 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GDX Close</span><span class="kpi-v">$77.72</span></div><div class="kpi-row"><span class="kpi-k">Posture</span><span class="kpi-v tone-hold">HOLD_LONG</span></div><div class="kpi-row"><span class="kpi-k">Primary W3</span><span class="kpi-v">LONG@81.94(stop=71.5)</span></div><div class="kpi-row"><span class="kpi-k">10-DMA Health</span><span class="kpi-v tone-warn">CAUTION</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./metals-cycles/">Bullion Cycles &amp; Exhaustion Desk (Gold / Silver)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-metals-cycles-1" title="顯示說明與方法" onclick="toggleNote('note-metals-cycles-1', this)">i</button>
+                  </div>
+                  <div class="card-sub">COMEX Bressert Cycles (DCL/ICL/YCL) · Stoch(40,10,10) Breaches · GVZ/VXSLV IV Stress · Cross-Metals Confluence</div>
+                  <div class="action-line tone-warn">Gold IC Wk 24.9 (IN FIXED BAND) · Stoch K≤12: Au 9.58 / Ag 4.14 · GC/SI 86.0 (5Y 64%)</div>
+                  <div class="tag-row"><span class="tag">Yahoo COMEX</span><span class="tag">Cboe VXSLV</span><span class="tag">LBMA 1971 Archive</span><span class="tag">Bilingual</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:15 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-29 06:15 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 05:46 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-metals-cycles-1" hidden>
+                  <div>Unified Gold &amp; Silver bullion cycle monitor combining COMEX Bressert timing bands (with frozen 1971–2026 LBMA archive), rare weekly Stoch(40,10,10) K&lt;=12 deep-oversold breaches, tactical GVZ/VXSLV 252d IV stress gauges, and a synced GC=F/SI=F/GDX confluence timeline with Gold/Silver &amp; GDX/GLD ratios. Descriptive research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:38:59 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GC=F / SI=F</span><span class="kpi-v">$3,646.7 / $42.42</span></div><div class="kpi-row"><span class="kpi-k">Gold Bressert IC</span><span class="kpi-v tone-warn">Wk 24.9 · In 18–25w Band</span></div><div class="kpi-row"><span class="kpi-k">Stoch(40) K≤12</span><span class="kpi-v tone-warn">Au 9.58 (In) · Ag 4.14 (In)</span></div><div class="kpi-row"><span class="kpi-k">Tactical IV</span><span class="kpi-v">GVZ 36.3% CALM · VXSLV 17.5% CALM</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./gold-valuation/">Secular Gold M2 &amp; Recurring S/R Valuation Model</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (weekly)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gold-valuation-2" title="顯示說明與方法" onclick="toggleNote('note-gold-valuation-2', this)">i</button>
+                  </div>
+                  <div class="card-sub">Chris Rutherglen M2 Scaling (1900–2035) · Debt/M2 Equilibrium Roadmap · Figure 6 Recurring S/R Zones</div>
+                  <div class="action-line tone-warn">Upper Secular Band (1.8x–2.5x) · Cycle-High $6,109 · Mid-Cycle $1,790 · Cycle Pos 53%</div>
+                  <div class="tag-row"><span class="tag">FRED M2SL / TCMDO</span><span class="tag">10Y Real Yield</span><span class="tag">Figure 6 S/R</span><span class="tag">Bilingual</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Weekly · Sat 08:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-02 08:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 08:31 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-gold-valuation-2" hidden>
+                  <div>Long-term secular valuation study scaling Gold against US M2 money supply (1.5%/yr supply growth discount), Debt/M2 equilibrium reversion (TCMDO/M2SL -&gt; 2.5x vs 5% baseline), 10Y TIPS real yield, and Figure 6 recurring 3-year MA &amp; Mid-Cycle S/R band intersections. Weekly macro valuation lens only — not tactical trading advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:39 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Gold Spot (GC=F)</span><span class="kpi-v">$3,646.70</span></div><div class="kpi-row"><span class="kpi-k">Gold / Mid-Cycle</span><span class="kpi-v tone-warn">2.04x spot / 2.46x avg</span></div><div class="kpi-row"><span class="kpi-k">Gold / 3yr MA</span><span class="kpi-v">1.07x ($3,410 MA3)</span></div><div class="kpi-row"><span class="kpi-k">Debt / M2 · Real Yld</span><span class="kpi-v">5.10x · +2.86%</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#2563eb"></span>
+            <span class="cat-zh">加密資產 / 週期</span>
+            <span class="cat-en">CRYPTO &amp; CYCLES</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">01</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./btc-cycle/">BTC Cycle Timing System Review v3.1</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-25 (daily)">昨日</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-btc-cycle-0" title="顯示說明與方法" onclick="toggleNote('note-btc-cycle-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">5-Vote Dual-Leg Continuous Scoring (BottomScore − TopScore) · 350DMA Golden Ratio · 0%-Repaint Turn Strip · 33 Panels</div>
+                  <div class="action-line tone-entry">Phase: Green Accumulation · Core 5 Votes: 3 Bottom / 2 Transition / 0 Mid / 0 Top</div>
+                  <div class="tag-row"><span class="tag">CoinMetrics</span><span class="tag">BGeometrics LTH</span><span class="tag">FRED Net Liq / DXY</span><span class="tag">0% Repaint</span><span class="tag">Bilingual</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · 10:17 &amp; 14:37 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-27 10:17 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-25</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 14:38 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-btc-cycle-0" hidden>
+                  <div>Descriptive BTC 4-year cycle framework using 5 core CoinMetrics votes (A4, B1, B4, B5, N9; core score identical to v3.0) with 0 embargo and 0% live-day repaint, open-formula 350DMA Golden Ratio overlay, 0%-repaint Capitulation/Turn Confirmation strip (Daily RSI + closed Monthly AroonOsc/RSI), lagged SOPR 30D EMA (N10), 155d+ LTH Supply Share (N16), and 5 macro liquidity panels (DXY, M2SL, INDPRO, DFII10, Fed Net Liquidity). Research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-25</b> · Pipeline updated: 2026-12-26T14:37:56+08:00</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">BTC Close</span><span class="kpi-v">$49,891</span></div><div class="kpi-row"><span class="kpi-k">v3.1 NetScore</span><span class="kpi-v tone-entry">+85.9 (pct 92%)</span></div><div class="kpi-row"><span class="kpi-k">Bottom / Top</span><span class="kpi-v">85.9 / 0.0</span></div><div class="kpi-row"><span class="kpi-k">4Y Phase</span><span class="kpi-v">Green Accumulation</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#7c3aed"></span>
+            <span class="cat-zh">股票與市場</span>
+            <span class="cat-en">EQUITY &amp; MARKETS</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">02</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./vix-signal/">VIX Panic-Zone Monitor (VIX ≥ 40 → S&amp;P 500 Low &amp; Retest Risk)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-vix-signal-0" title="顯示說明與方法" onclick="toggleNote('note-vix-signal-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">Hysteresis Episode Re-Arm (5 Closes &lt; 30) · Retest &amp; MAE60 Risk · Selloff-Matched Baselines · SPY View · Forward Ledger</div>
+                  <div class="action-line tone-hold">VIX settled — 60-session retest window still running · Last 2026-11-20 (23d ago · Retested)</div>
+                  <div class="tag-row"><span class="tag">Cboe VIX / VIX3M</span><span class="tag">Yahoo ^GSPC / SPY</span><span class="tag">Zero Look-Ahead</span><span class="tag">Bilingual</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-29 06:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 05:46 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-vix-signal-0" hidden>
+                  <div>Frames VIX intraday high &gt;= 40 as a panic zone with retest risk rather than a bottom call. Episodes end only after VIX closes &lt; 30 for 5 consecutive sessions. All forward metrics (retest/break rate, MAE60, +5/+20/+60/+120d SPX and SPY returns) are strictly anchored to the first-touch day and benchmarked against 2,000-draw random, selloff-matched, and VIX-jump controls. Research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:38:52 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">VIX Close / High</span><span class="kpi-v">14.82 / 15.69</span></div><div class="kpi-row"><span class="kpi-k">Signal State</span><span class="kpi-v tone-hold">POST_EVENT</span></div><div class="kpi-row"><span class="kpi-k">Last Episode</span><span class="kpi-v">2026-11-20 (23d · Spike)</span></div><div class="kpi-row"><span class="kpi-k">60d Retest / MAE</span><span class="kpi-v">13/15 · MAE -6.0%</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./china-equity-strength/">China Equity vs Bond Strength v2 (H00300 ÷ 930897)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-china-equity-strength-1" title="顯示說明與方法" onclick="toggleNote('note-china-equity-strength-1', this)">i</button>
+                  </div>
+                  <div class="card-sub">CSIndex Equity/Non-Pure Bond Fund Ratio (10%/70% Pct) · Full / Expanding / 5Y PIT Lenses · CSI 300 &amp; CSI 1000 20d Momentum Proxy</div>
+                  <div class="action-line tone-flat">Mid-Range Neutral · H00300÷930897 Full 56.1% · Exp PIT 56.1% · 5Y PIT 51.1% · 20d Mom: HS300 +0.9% / CSI1000 +9.7%</div>
+                  <div class="tag-row"><span class="tag">CSIndex H00300 / 930897</span><span class="tag">Option A · Zero Eastmoney</span><span class="tag">Full + Causal PIT</span><span class="tag">2008–Present</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Mon–Fri 22:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-28 22:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-25 22:31 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-china-equity-strength-1" hidden>
+                  <div>Tracks China equity vs non-pure bond fund relative strength (H00300 CSI 300 Total Return divided by 930897 CSI Non-Pure Bond Fund Index; strict T+1 no-ffill rule; &lt;=10% low / &gt;70% high percentile thresholds) across 2008–present with interactive Full-Sample, Expanding PIT (252d warmup), and Rolling 5Y PIT (1,260d) toggles, paired with calibrated Option A CSIndex 20-day momentum proxies (H00300 &lt; -3%, H00852 &lt; -8%). Descriptive research &amp; regime monitoring only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:39 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Ratio (H00300÷930897)</span><span class="kpi-v">2.654 (Full 56.1%)</span></div><div class="kpi-row"><span class="kpi-k">PIT Pct (Exp / 5Y)</span><span class="kpi-v">56.1% / 51.1%</span></div><div class="kpi-row"><span class="kpi-k">HS300 20d Proxy</span><span class="kpi-v tone-entry">+0.90% (Positive)</span></div><div class="kpi-row"><span class="kpi-k">CSI1000 20d Proxy</span><span class="kpi-v tone-entry">+9.67% (Positive)</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#0284c7"></span>
+            <span class="cat-zh">跨資產配置與輪動</span>
+            <span class="cat-en">CROSS-ASSET &amp; ROTATION</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">04</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./opportunity-map/">Relative Opportunity Map (40-Asset Scanner)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-11-30 (monthly)">26 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-opportunity-map-0" title="顯示說明與方法" onclick="toggleNote('note-opportunity-map-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">40 HK-Investable Asset Classes &amp; Regions · 12-1m Risk-Adjusted Momentum · 5y Stretch &amp; 6m Tails · Market Breadth</div>
+                  <div class="action-line tone-warn">Scan 2026-11-30 · Regime: DEFENSIVE (10/40 &gt; 10m avg, 9th pctile) · Leaders: Commodities, Oil, Energy eq · Laggards: India, China H, Platinum</div>
+                  <div class="tag-row"><span class="tag">Yahoo Finance</span><span class="tag">1999–Present</span><span class="tag">40 Assets · Zero N/A</span><span class="tag">HKEX / US / UCITS</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-01 09:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-11-30</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-23 14:12 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-opportunity-map-0" hidden>
+                  <div>Broad cross-asset monthly scanner ranking 40 HK-investable equity regions, sectors, REITs, bonds, commodities, crypto, and currencies against each other on risk-adjusted 12-1m momentum, mapped against 5-year stretch and 10-month trend breadth. Pure inline SVG light-theme report with full transparent backtest. Descriptive research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-11-30</b> · Pipeline updated: 2026-12-26 14:39 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Breadth Regime</span><span class="kpi-v tone-warn">Defensive · 10/40 (25%)</span></div><div class="kpi-row"><span class="kpi-k">Top Leaders (12-1m)</span><span class="kpi-v tone-entry">Commodities · Oil · Energy eq</span></div><div class="kpi-row"><span class="kpi-k">Bottom Laggards</span><span class="kpi-v tone-alert">India · China H · Platinum</span></div><div class="kpi-row"><span class="kpi-k">Top-1/3 Backtest (1999+)</span><span class="kpi-v tone-entry">10.0% CAGR · 0.66 Sh</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./ratio-rotation/">Ratio Rotation Strategy &amp; Forward Paper Ledger</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-11-30 (monthly)">26 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-ratio-rotation-1" title="顯示說明與方法" onclick="toggleNote('note-ratio-rotation-1', this)">i</button>
+                  </div>
+                  <div class="card-sub">Core-14 Ratio-Matrix Rotation (Top 3 + Cash Filter) · Commodity/Gold 20y Z-Score Sleeve · US/HKEX Execution Map</div>
+                  <div class="action-line tone-entry">Signal 2026-11-30 -&gt; 2026-12 · Core: 67% Cash · 33% XLE · MeanRev: 43% XLE · 40% XLB · 18% GLD · 1-Way Turnover 67%</div>
+                  <div class="tag-row"><span class="tag">Yahoo Finance</span><span class="tag">1990–Present</span><span class="tag">HKEX / US ETFs</span><span class="tag">Forward Paper Ledger</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-01 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-11-30</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-23 14:11 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-ratio-rotation-1" hidden>
+                  <div>Mechanical monthly cross-asset ratio rotation (Core-14 Top 3 + 3/6/12m cash filter; 1990–present backtest + cost/slippage &amp; execution-lag sensitivity) paired with a Commodity/Gold 20-year Z-score mean-reversion sleeve and an immutable append-only forward paper ledger starting Dec 2026. Descriptive research &amp; paper tracking only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-11-30</b> · Pipeline updated: 2026-12-26 14:39 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Core Allocation</span><span class="kpi-v">67% Cash · 33% XLE</span></div><div class="kpi-row"><span class="kpi-k">Core Backtest (1990+)</span><span class="kpi-v tone-entry">10.9% CAGR · 0.68 Sh</span></div><div class="kpi-row"><span class="kpi-k">MeanRev Sleeve</span><span class="kpi-v">43% XLE · 40% XLB · 18% GLD</span></div><div class="kpi-row"><span class="kpi-k">Paper MTD (2026-12)</span><span class="kpi-v tone-alert">-0.50% Core · 2026-12-23</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./pt-regime/">Dual-Sleeve ETF Allocation &amp; Paper Desk (F6d)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-21 (monthly)">5 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-pt-regime-2" title="顯示說明與方法" onclick="toggleNote('note-pt-regime-2', this)">i</button>
+                  </div>
+                  <div class="card-sub">40% 10M-SMA (SPY/QQQ) · 60% 8-ETF InvVol Momentum (incl. XLE &amp; IBIT ≤10%) · 10% Deadband · SGOV Cash</div>
+                  <div class="action-line tone-entry">Signal 2026-11-30 -&gt; 2026-12 (REBALANCE) · 50% SGOV · 30% XLE · 20% SPY · Drift 100.0% · -1.06% · 2026-12-21</div>
+                  <div class="tag-row"><span class="tag">Yahoo US ETFs</span><span class="tag">2000–Present</span><span class="tag">10% Deadband</span><span class="tag">Forward Paper Ledger</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-01 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-21</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-23 21:54 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-pt-regime-2" hidden>
+                  <div>Part-time low-turnover US ETF allocation desk combining a 40% monthly 10M-SMA trend core (SPY/QQQ) with a 60% 8-ETF cross-asset inverse-volatility momentum sleeve (SPY, QQQ, EFA, GLD, TLT, IEF, XLE, IBIT hard-capped &lt;=10%), SGOV cash parking, a 10% rebalance deadband (~7.9 rebals/yr), an append-only forward paper ledger (inception 2026-11-30), and a browser-local IBKR share sizer. Descriptive research &amp; paper tracking only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-21</b> · Pipeline updated: 2026-12-23 21:54 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Active Weights (2026-12)</span><span class="kpi-v">50% SGOV · 30% XLE · 20% SPY</span></div><div class="kpi-row"><span class="kpi-k">27y Backtest (HK WHT)</span><span class="kpi-v tone-entry">9.38% CAGR · 0.92 Sh</span></div><div class="kpi-row"><span class="kpi-k">Ex-IBIT Floor / MDD</span><span class="kpi-v">8.85% · -15.5% MDD</span></div><div class="kpi-row"><span class="kpi-k">Paper MTD (2026-12)</span><span class="kpi-v tone-alert">-1.06% · 2026-12-21</span></div></div>
+            </article>
+            
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./revelio-turtle/">Revelio Turtle Strategy (US-Hybrid Cluster-Capped)</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-revelio-turtle-3" title="顯示說明與方法" onclick="toggleNote('note-revelio-turtle-3', this)">i</button>
+                  </div>
+                  <div class="card-sub">SPY / QQQ / GLDM / SLV (30% HK WHT) + 3042.HK · 20D/10D Dual-Stop · Cash-Only &amp; Margin Comparison</div>
+                  <div class="action-line tone-entry">US-Hybrid Cash-Only Model (2026-12-24) · 2/5 Open (58.8% Exposure, Heat 2.64%) · Closest Breakout: SLV +11.1% (2.8 ATR)</div>
+                  <div class="tag-row"><span class="tag">US ETFs + 3042.HK</span><span class="tag">Zero Look-Ahead</span><span class="tag">Cluster-Capped</span><span class="tag">Cash-Only 0% Margin</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:20 HKT (us-close)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-29 06:20 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 05:47 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-revelio-turtle-3" hidden>
+                  <div>Clean rebuild of the 5-asset Adapted Turtle breakout framework on HK-investable ETFs (SPY, QQQ, GLDM, SLV + SFC-authorized 3042.HK) fixing legacy same-bar stop look-ahead, serial-futures illiquidity, and HWM drawdown ratchet. Enforces 1.25% current-equity risk with correlation-cluster heat caps (Equities &lt;=2.5%, Metals &lt;=2.5%, Crypto &lt;=1.5%, Total &lt;=6.0%), 30% HK NRA US dividend WHT, and 0% margin cash-only mode. Descriptive research &amp; mechanical model tracking only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:40 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Model Posture</span><span class="kpi-v tone-hold">2/5 Open · 59% Exp</span></div><div class="kpi-row"><span class="kpi-k">Closest 20D High</span><span class="kpi-v">SLV +11.1% (2.8 ATR)</span></div><div class="kpi-row"><span class="kpi-k">2015–Now (Cash)</span><span class="kpi-v tone-entry">20.0% CAGR · -14.2% DD</span></div><div class="kpi-row"><span class="kpi-k">Native 2024+ (Cash)</span><span class="kpi-v tone-entry">17.4% CAGR · -10.9% DD</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#0d9488"></span>
+            <span class="cat-zh">宏觀與週期</span>
+            <span class="cat-en">MACRO &amp; REGIMES</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">01</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./macro/">Macro Regime &amp; Leading Indicators Radar</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-24 (daily)">2 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-macro-0" title="顯示說明與方法" onclick="toggleNote('note-macro-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">US Business Cycle (INDPRO) &amp; Yield Curve (10Y–2Y) Core Pillars · 12 Early-Warning Canaries · Cross-Asset Context</div>
+                  <div class="action-line tone-alert">LATE-CYCLE EXPANSION &amp; CURVE FLATTENING (HEADWIND 0/2) · 2Y−EFFR +0.71%</div>
+                  <div class="tag-row"><span class="tag">FRED / DBnomics</span><span class="tag">Yahoo Finance</span><span class="tag">Strict PIT</span><span class="tag">Cross-Asset Context</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:13 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-29 06:13 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-24</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-26 05:46 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-macro-0" hidden>
+                  <div>Strictly Point-in-Time (PIT) macro regime and turning-point radar tracking US Industrial Production momentum, 10Y–2Y yield curve slope, front-end Fed cut pricing (2Y−EFFR), credit/copper/sector canaries, labor stress (Sahm/ICSA), and global liquidity. Shared context desk for GDX v5, BTC Cycle v3.0, and equity studies — macro research &amp; regime monitoring only, not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-24</b> · Pipeline updated: 2026-12-26 14:38:56 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Macro Regime</span><span class="kpi-v tone-alert">HEADWIND 0/2</span></div><div class="kpi-row"><span class="kpi-k">INDPRO 3M Accel</span><span class="kpi-v tone-alert">+0.53pp (YoY +1.84%)</span></div><div class="kpi-row"><span class="kpi-k">10Y–2Y Slope</span><span class="kpi-v tone-alert">+0.17% (60d -0.20pp)</span></div><div class="kpi-row"><span class="kpi-k">Pivot Canaries</span><span class="kpi-v tone-warn">Growth 6/6 · Curve 0/6</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="cat-section">
+          <div class="cat-header">
+            <span class="cat-dot" style="background:#ea580c"></span>
+            <span class="cat-zh">房地產</span>
+            <span class="cat-en">REAL ESTATE</span>
+            <span class="cat-line"></span>
+            <span class="cat-cnt">01</span>
+          </div>
+          <div class="card-list">
+            <article class="study-card">
+              <div class="card-main">
+                <div class="card-top">
+                  <div class="card-title-wrap">
+                    <a class="card-title" href="./hk-property/">Hong Kong Property Market Model</a>
+                    <span class="fresh-badge badge-fresh" title="As of 2026-12-20 (weekly)">6 天前</span>
+                    <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-hk-property-0" title="顯示說明與方法" onclick="toggleNote('note-hk-property-0', this)">i</button>
+                  </div>
+                  <div class="card-sub">RVD RPI/RRI · Weekly Centaline CCL &amp; Momentum · 5 OLS Fair-Value Models · Real Rates, M1 &amp; Potential Supply</div>
+                  <div class="action-line tone-hold">RVD 2026-10 RPI 319.0 (公允 386.5 · 折讓 17.5%) · CCL 158.07 (高於52週線 +1.4%) · CCL橋接(2026-12) 316.4 (折讓 18.2%)</div>
+                  <div class="tag-row"><span class="tag">RVD / CenstatD</span><span class="tag">HKMA M1 &amp; EFBN</span><span class="tag">Centaline CCL</span><span class="tag">Housing Bureau PDF</span></div>
+                  <div class="sched-row"><span class="sched-item">Planned: <b>Weekly CCL (Fri 19:30) · Monthly Macro (2nd &amp; 28th HKT)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2026-12-28 09:15 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-20</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2026-12-25 19:30 HKT</b></span></div>
+                </div>
+                <div class="card-note" id="note-hk-property-0" hidden>
+                  <div>Authoritative Hong Kong residential macro &amp; valuation monitor featuring 12 interactive light-theme ECharts panels, linked zoom pairs (RPI↔Fair Value and CCL MA↔Momentum), lazy-init RSI/MACD/TSI, 5 OLS regressions (with honest caveats on Model-1 in-sample fit and Model-5 common trend), and contemporaneous CCL-bridged RPI nowcast. Descriptive research only — not investment advice.</div>
+                  <div class="note-meta">Data as of: <b>2026-12-20</b> · Pipeline updated: 2026-12-26 14:39 HKT</div>
+                </div>
+              </div>
+              <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">RPI (2026-10)</span><span class="kpi-v tone-entry">319.0 (YoY +8.2%)</span></div><div class="kpi-row"><span class="kpi-k">Model-1 (2026-10)</span><span class="kpi-v tone-alert">折讓 17.5% (公允 386.5)</span></div><div class="kpi-row"><span class="kpi-k">CCL (2026-12-20)</span><span class="kpi-v tone-entry">158.07 (52w +1.4%)</span></div><div class="kpi-row"><span class="kpi-k">Real Rate · M1</span><span class="kpi-v">+1.05% · M1 +10.4%</span></div></div>
+            </article>
+            </div>
+        </section>
+        
+
+  <footer>
+    <div class="subpaths">SUBPATHS: <a href="./gdx/">/gdx/</a><a href="./metals-cycles/">/metals-cycles/</a><a href="./gold-valuation/">/gold-valuation/</a><a href="./btc-cycle/">/btc-cycle/</a><a href="./vix-signal/">/vix-signal/</a><a href="./china-equity-strength/">/china-equity-strength/</a><a href="./opportunity-map/">/opportunity-map/</a><a href="./ratio-rotation/">/ratio-rotation/</a><a href="./pt-regime/">/pt-regime/</a><a href="./revelio-turtle/">/revelio-turtle/</a><a href="./macro/">/macro/</a><a href="./hk-property/">/hk-property/</a></div>
+    <div>Freshness: cadence-aware (Daily &gt;7d · Weekly &gt;14d · Monthly &gt;45d = [STALE]) · For personal research and systematic tracking only. Not investment advice.</div>
+  </footer>
+</div>
+<script>
+function toggleNote(id, btn){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var open = el.hasAttribute("hidden");
+  if(open){ el.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); }
+  else{ el.setAttribute("hidden",""); btn.setAttribute("aria-expanded","false"); }
+}
+</script>
+</body>
+</html>
