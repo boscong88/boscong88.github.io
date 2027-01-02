@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff1f5'/%3E%3Cg fill='%23f9a8d4' stroke='%23ec4899' stroke-width='1.4'%3E%3Cpath d='M32 32 C23 25 18 15 23 8 C26 4 30 6 32 11.5 C34 6 38 4 41 8 C46 15 41 25 32 32 Z'/%3E%3Cpath d='M32 32 C23 25 18 15 23 8 C26 4 30 6 32 11.5 C34 6 38 4 41 8 C46 15 41 25 32 32 Z' transform='rotate(72 32 32)'/%3E%3Cpath d='M32 32 C23 25 18 15 23 8 C26 4 30 6 32 11.5 C34 6 38 4 41 8 C46 15 41 25 32 32 Z' transform='rotate(144 32 32)'/%3E%3Cpath d='M32 32 C23 25 18 15 23 8 C26 4 30 6 32 11.5 C34 6 38 4 41 8 C46 15 41 25 32 32 Z' transform='rotate(216 32 32)'/%3E%3Cpath d='M32 32 C23 25 18 15 23 8 C26 4 30 6 32 11.5 C34 6 38 4 41 8 C46 15 41 25 32 32 Z' transform='rotate(288 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4' fill='%23be123c'/%3E%3C/svg%3E">
+<title>Sakura&#x27;s FA Portal</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --border:#e5e7eb; --border-hover:#cbd5e1;
+  --ink:#0f172a; --muted:#64748b; --soft:#f1f5f9;
+  --accent:#e11d48; --accent-soft:#fff1f5;
+  --blu:#1d4ed8; --blu-bg:#eff6ff; --blu-bdr:#bfdbfe;
+  --teal:#0d9488; --teal-bg:#f0fdfa; --teal-bdr:#99f6e4;
+  --grn:#15803d; --grn-bg:#f0fdf4; --grn-bdr:#bbf7d0;
+  --red:#dc2626; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --amb:#b45309; --amb-bg:#fffbeb; --amb-bdr:#fde68a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Inter",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 54px}
+
+.portal-header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#ffffff;
+  border:1px solid #fbcfe8;box-shadow:0 2px 8px rgba(225,29,72,.12);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.brand h1{margin:0;font-size:22px;font-weight:750;letter-spacing:-0.02em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.hdr-stats{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.6}
+.hdr-stats b{color:var(--ink)}
+
+/* Sleek 2-tab + All switcher */
+.portal-tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:20px;border-bottom:2px solid var(--border)}
+.tab-group{display:flex;flex-wrap:wrap;gap:6px}
+.ptab{border:none;background:transparent;color:var(--muted);padding:10px 15px;font:650 13.8px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI","Inter",system-ui,sans-serif;
+  cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:9px 9px 0 0;
+  display:inline-flex;align-items:center;gap:7px;transition:.12s}
+.ptab:hover{color:var(--ink);background:var(--soft)}
+.ptab.active{color:var(--ink);background:var(--card);border-bottom-color:var(--blu)}
+.ptab[data-tab="monitors"].active{border-bottom-color:var(--teal)}
+.ptab[data-tab="all"].active{border-bottom-color:var(--ink)}
+.tab-cnt{font-size:11.5px;font-weight:750;color:var(--muted);background:var(--soft);border:1px solid var(--border);
+  border-radius:999px;padding:0 7px;line-height:1.5;font-variant-numeric:tabular-nums}
+.ptab.active .tab-cnt{background:var(--blu-bg);color:var(--blu);border-color:var(--blu-bdr)}
+.ptab[data-tab="monitors"].active .tab-cnt{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-bdr)}
+.ptab[data-tab="all"].active .tab-cnt{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab-alert{font-size:10.5px;font-weight:750;color:var(--red);background:var(--red-bg);border:1px solid var(--red-bdr);
+  border-radius:999px;padding:0 6px;line-height:1.5}
+.tab-stale-dot{width:7px;height:7px;border-radius:50%;background:#d97706;display:inline-block;flex:none}
+.tab-hint{font-size:12px;color:var(--muted);padding-bottom:8px}
+
+/* Panel visibility */
+.part-block{display:none;margin-bottom:30px}
+.part-block.active{display:block}
+.part-divider{display:none;flex-wrap:wrap;align-items:center;gap:9px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+body.mode-all .part-divider{display:flex}
+.part-pill{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:6px}
+.part-title{font-size:14px;font-weight:750;letter-spacing:.04em;color:var(--ink)}
+.part-cnt{margin-left:auto;font-size:12px;font-weight:750;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.part-sub{font-size:12.8px;color:var(--muted);margin:0 0 18px}
+body.mode-all .part-sub{margin-top:6px}
+
+.cat-section{margin-bottom:24px}
+.cat-header{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.cat-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.cat-en{font-size:12px;font-weight:800;letter-spacing:.08em;color:#334155}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.cat-cnt{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.card-list{display:flex;flex-direction:column;gap:11px}
+.study-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;
+  display:grid;grid-template-columns:1fr 270px;gap:16px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.study-card:hover{border-color:var(--border-hover);box-shadow:0 4px 14px rgba(15,23,42,.05)}
+@media(max-width:780px){.study-card{grid-template-columns:1fr}.hdr-stats{text-align:left}.tab-hint{display:none}}
+@media(max-width:520px){.wrap{padding:16px 12px 42px}.ptab{padding:8px 10px;font-size:13px}}
+
+.card-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card-title{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.card-title:hover{color:#1d4ed8;text-decoration:underline}
+.card-sub{margin-top:3px;font-size:12.8px;color:var(--muted)}
+
+.fresh-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-fresh{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-bdr)}
+.badge-warn{background:var(--amb-bg);color:var(--amb);border:1px solid var(--amb-bdr)}
+.badge-muted{background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.badge-stale{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bdr)}
+
+.info-btn{width:21px;height:21px;border-radius:50%;border:1px solid var(--border-hover);background:#fff;
+  color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.info-btn:hover,.info-btn[aria-expanded="true"]{background:var(--soft);color:var(--ink);border-color:#94a3b8}
+
+.action-line{margin-top:9px;padding:6px 10px;border-radius:8px;font-size:12.3px;font-weight:600;border:1px solid var(--border);background:var(--soft)}
+.action-line.tone-hold{background:var(--grn-bg);color:var(--grn);border-color:var(--grn-bdr)}
+.action-line.tone-entry{background:#dcfce7;color:#14532d;border-color:#4ade80}
+.action-line.tone-warn{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-bdr)}
+.action-line.tone-alert{background:var(--red-bg);color:var(--red);border-color:var(--red-bdr)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11.3px;color:#475569;background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:2px 7px}
+.sched-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sched-item b{color:#334155;font-weight:600}
+.sched-sep{color:#cbd5e1}
+
+.card-note{margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;font-size:12.3px;color:#334155}
+.note-meta{margin-top:6px;font-size:11.3px;color:var(--muted)}
+
+.card-right{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.kn-head{font-size:10.3px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.kpi-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0;font-size:12.3px}
+.kpi-row:first-of-type{border-top:none;padding-top:0}
+.kpi-k{color:var(--muted)}
+.kpi-v{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.kpi-v.tone-hold,.kpi-v.tone-entry{color:var(--grn)}
+.kpi-v.tone-alert{color:var(--red)}
+.kpi-v.tone-warn{color:var(--amb)}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.subpaths a{color:#475569;text-decoration:none;margin-right:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.subpaths a:hover{text-decoration:underline;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="portal-header">
+    <div class="brand">
+      <div class="logo" aria-label="Sakura logo"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="skPetal" cx="50%" cy="82%" r="76%">
+          <stop offset="0%" stop-color="#e11d48"/>
+          <stop offset="48%" stop-color="#f472b6"/>
+          <stop offset="100%" stop-color="#fbcfe8"/>
+        </radialGradient>
+        <radialGradient id="skCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9f1239"/>
+          <stop offset="100%" stop-color="#e11d48"/>
+        </radialGradient>
+      </defs>
+      <g stroke="#db2777" stroke-width="1.15" stroke-linejoin="round">
+        <path d="M32 32 C22.5 25 17 15 22.5 7.5 C25.5 3.8 29.8 6 32 11.8 C34.2 6 38.5 3.8 41.5 7.5 C47 15 41.5 25 32 32 Z" fill="url(#skPetal)"/>
+        <path d="M32 32 C22.5 25 17 15 22.5 7.5 C25.5 3.8 29.8 6 32 11.8 C34.2 6 38.5 3.8 41.5 7.5 C47 15 41.5 25 32 32 Z" fill="url(#skPetal)" transform="rotate(72 32 32)"/>
+        <path d="M32 32 C22.5 25 17 15 22.5 7.5 C25.5 3.8 29.8 6 32 11.8 C34.2 6 38.5 3.8 41.5 7.5 C47 15 41.5 25 32 32 Z" fill="url(#skPetal)" transform="rotate(144 32 32)"/>
+        <path d="M32 32 C22.5 25 17 15 22.5 7.5 C25.5 3.8 29.8 6 32 11.8 C34.2 6 38.5 3.8 41.5 7.5 C47 15 41.5 25 32 32 Z" fill="url(#skPetal)" transform="rotate(216 32 32)"/>
+        <path d="M32 32 C22.5 25 17 15 22.5 7.5 C25.5 3.8 29.8 6 32 11.8 C34.2 6 38.5 3.8 41.5 7.5 C47 15 41.5 25 32 32 Z" fill="url(#skPetal)" transform="rotate(288 32 32)"/>
+      </g>
+      <g stroke="#fff1f2" stroke-opacity="0.65" stroke-width="1.1" stroke-linecap="round">
+        <line x1="32" y1="32" x2="32" y2="20" transform="rotate(36 32 32)"/>
+        <line x1="32" y1="32" x2="32" y2="20" transform="rotate(108 32 32)"/>
+        <line x1="32" y1="32" x2="32" y2="20" transform="rotate(180 32 32)"/>
+        <line x1="32" y1="32" x2="32" y2="20" transform="rotate(252 32 32)"/>
+        <line x1="32" y1="32" x2="32" y2="20" transform="rotate(324 32 32)"/>
+      </g>
+      <g fill="#fbbf24" stroke="#b45309" stroke-width="0.5">
+        <circle cx="32" cy="19.5" r="2.0" transform="rotate(36 32 32)"/>
+        <circle cx="32" cy="19.5" r="2.0" transform="rotate(108 32 32)"/>
+        <circle cx="32" cy="19.5" r="2.0" transform="rotate(180 32 32)"/>
+        <circle cx="32" cy="19.5" r="2.0" transform="rotate(252 32 32)"/>
+        <circle cx="32" cy="19.5" r="2.0" transform="rotate(324 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="3.8" fill="url(#skCore)"/>
+    </svg></div>
+      <div>
+        <h1>Sakura&#x27;s FA Portal</h1>
+        <p>Systematic execution desks separated from descriptive macro, cycle, and valuation monitors.</p>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <div><b>17</b> Studies · <b>8</b> Execution · <b>9</b> Monitors</div>
+      <div>Updated 2027-01-02 19:18 HKT</div>
+    </div>
+  </header>
+
+  <nav class="portal-tabs" id="portal-tabs" role="tablist" aria-label="Portal sections">
+    <div class="tab-group">
+      <button type="button" class="ptab active" data-tab="execution" role="tab" aria-selected="true">
+        <span>Execution</span>
+        <span class="tab-cnt">8</span>
+        
+      </button>
+      <button type="button" class="ptab" data-tab="monitors" role="tab" aria-selected="false">
+        <span>Monitors</span>
+        <span class="tab-cnt">9</span>
+        <span class="tab-alert" title="Alert: Macro Regime &amp; Leading Indicators Radar">1 Alert</span>
+      </button>
+      <button type="button" class="ptab" data-tab="all" role="tab" aria-selected="false" title="Show all 17 studies together for Ctrl+F search">
+        <span>All</span>
+        <span class="tab-cnt">17</span>
+      </button>
+    </div>
+    <div class="tab-hint">Back button remembers active tab</div>
+  </nav>
+
+  
+        <div class="part-block active" id="panel-execution" data-panel="execution">
+          <div class="part-divider">
+            <span class="part-pill" style="background:#1d4ed8">EXECUTION</span>
+            <span class="part-title">EXECUTION DESKS</span>
+            <span class="part-cnt">8</span>
+          </div>
+          <div class="part-sub">Portfolio command center and 6 live rules-based execution desks (Native US ETFs + 3042.HK).</div>
+          
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#1d4ed8"></span>
+                <span class="cat-en">PORTFOLIO COMMAND</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">01</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./portfolio/">Portfolio Command Center (6-Engine Blend &amp; IBKR Blotter)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2027-01-01 (daily)">1d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-portfolio-0" title="Show methodology &amp; notes" onclick="toggleNote('note-portfolio-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">PT · RatioRot · Revelio · GDX · SLV · BTC A v2 + SGOV Buffer · Look-Through Risk Caps · Single-Account Netted Orders</div>
+                      <div class="action-line tone-warn">Balanced (40/15/15/5/5/5/15) @ 2027-01-01 · 49.5% SGOV / 50.5% Invested (XLE 17% · SPY 13% · GDX 5%) · 5/6 Engines Active · Caps: WATCH</div>
+                      <div class="tag-row"><span class="tag">6 Execution Engines</span><span class="tag">Look-Through Caps</span><span class="tag">Netted IBKR Blotter</span><span class="tag">Native US ETFs + 3042.HK</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2027-01-01</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 19:18 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-portfolio-0" hidden>
+                      <div>Simplified 2-tab portfolio command center aggregating all 6 live execution engines (PT Regime F6d, Ratio Rotation K3, Revelio Turtle Cash-Only, GDX v5, SLV v1, BTC Cycle Archetype A v2) plus pure SGOV cash reserve. Enforces look-through cluster caps (Equities &lt;=55%, Energy &lt;=25%, Precious Metals &lt;=25%, Crypto &lt;=15%, Bonds &lt;=45%) and computes netted IBKR orders strictly in local browser storage. Research &amp; mechanical aggregation only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2027-01-01</b> · Last fetch: 2027-01-02 19:18 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Cash / Invested</span><span class="kpi-v tone-warn">50% SGOV · 50% Risky</span></div><div class="kpi-row"><span class="kpi-k">Top Exposures</span><span class="kpi-v">XLE 17% · SPY 13% · GDX 5%</span></div><div class="kpi-row"><span class="kpi-k">Engines · Caps</span><span class="kpi-v tone-warn">5/6 Active · WATCH</span></div><div class="kpi-row"><span class="kpi-k">2015+ Blend</span><span class="kpi-v tone-entry">13.6% CAGR · 1.47 Sh · -8.0% DD</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#7c3aed"></span>
+                <span class="cat-en">EQUITY &amp; MARKETS</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">01</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./mtp-sepa/">Minervini SEPA® US VCP™ Screening Desk</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-mtp-sepa-0" title="Show methodology &amp; notes" onclick="toggleNote('note-mtp-sepa-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">US Equities (~1,520 S&amp;P 1500 + Growth) · Stage-2 Trend Templates · V2.1 Calibrated VCP™ · Cap-on-a-Base · Sharpe-RS · 3–8% Stop Preview</div>
+                      <div class="action-line tone-entry">US SEPA® V2.1 (2026-12-31) · ★ A+ (6): CRL, HUM, PRG, SIRI, BAH, EXLS · Power Plays: 4 · QQQ &lt;200D (-12.6%) · VIX 17.7 · &gt;200D 41%</div>
+                      <div class="tag-row"><span class="tag">US Stocks</span><span class="tag">Stage-2 VCP™</span><span class="tag">V2.1 Calibrated</span><span class="tag">Zero-CDN SVG</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:25 HKT (us-close)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:25 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:51 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-mtp-sepa-0" hidden>
+                      <div>Mechanical Mark Minervini SEPA® Stage-2 Trend Template (5M / 1M / 5M-Wide), IBD-style RS + Net-of-Volatility Sharpe-RS, and V2.1 empirically calibrated VCP™ / Cap-on-a-Base scanner (adaptive pivot buffer, 4D overhead supply density, &gt;=3.0% / &gt;=0.9x ATR anti-choke stop floor, &lt;=8.0% hard stop preview, merger-arb flatline filter, Code-3 &amp; REV_NEG fundamentals, informational VIX/IWM/&gt;200D breadth). Includes client-side zero-credential Telegram command builder for local IBKR staging. Descriptive research &amp; mechanical screening telemetry only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:51 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">★ A+ Priority (≥85)</span><span class="kpi-v tone-entry">6 setups (CRL, HUM, PRG…)</span></div><div class="kpi-row"><span class="kpi-k">Tier 1 · Tight VCP</span><span class="kpi-v tone-entry">17 total · 4 Power Plays</span></div><div class="kpi-row"><span class="kpi-k">Stage-2 Breadth</span><span class="kpi-v">283 / 1,493 (19.0%)</span></div><div class="kpi-row"><span class="kpi-k">QQQ Regime</span><span class="kpi-v tone-alert">&lt;200D (-12.6%)</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#d97706"></span>
+                <span class="cat-en">PRECIOUS METALS</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">02</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./gdx/">GDX ICL / ICH Signal Desk &amp; Tradable System v5</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gdx-0" title="Show methodology &amp; notes" onclick="toggleNote('note-gdx-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">Primary W3 (Wk SMA 3/10) &amp; Secondary W4 (6w-Low) · Zero-Lookahead Cycle Engine</div>
+                      <div class="action-line tone-hold">ACTIVE POSITION · HOLD 100% LONG (W3 &amp; W4) — No New Entry/Exit Signal Today</div>
+                      <div class="tag-row"><span class="tag">Satellite (5%)</span><span class="tag">Yahoo Finance</span><span class="tag">Strictly Causal</span><span class="tag">Primary W3 / Secondary W4</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 05:45 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 05:45 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:46 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-gdx-0" hidden>
+                      <div>Tracks GDX Intermediate Cycle Lows/Highs (ICL/ICH) using a strictly causal 2-of-4 weekly signal engine gated by cross-asset stress (GDX/GLD &amp; 60d GVZ z-score cooling gate), 3xATR gap-honest stops, and 10-DMA health monitoring.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:46 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GDX Close</span><span class="kpi-v">$75.06</span></div><div class="kpi-row"><span class="kpi-k">Posture</span><span class="kpi-v tone-hold">HOLD_LONG</span></div><div class="kpi-row"><span class="kpi-k">Primary W3</span><span class="kpi-v">LONG@81.94(stop=71.5)</span></div><div class="kpi-row"><span class="kpi-k">10-DMA Health</span><span class="kpi-v tone-warn">CAUTION</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./slv/">Silver (SLV) ICL / ICH Signal Desk &amp; Tradable System v1</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-slv-1" title="Show methodology &amp; notes" onclick="toggleNote('note-slv-1', this)">i</button>
+                      </div>
+                      <div class="card-sub">Primary S4b (Vote 2/4 · &lt;12w SMA · 3.5×ATR) · Secondary S12 (Gold &gt; 200-DMA 100/50 · 3×ATR) · 58y LBMA Validated</div>
+                      <div class="action-line tone-flat">[STAY_FLAT] Both Engines FLAT (100% T-Bill Cash) · 1/4 Weekly Votes Active (Need 2/4 on Friday Close) · MACRO MIXED (1/2) (context only) · 10-DMA CAUTION</div>
+                      <div class="tag-row"><span class="tag">Satellite (5%)</span><span class="tag">1× SLV Long-Only</span><span class="tag">Zero Look-Ahead</span><span class="tag">58y Validated (1968–2026)</span><span class="tag">3M T-Bill Cash</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 05:50 HKT (us-close)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 05:50 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:46 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-slv-1" hidden>
+                      <div>Standalone strictly causal Silver intermediate-cycle execution system (Primary S4b &amp; Secondary S12) validated across SLV (2006–2026), COMEX SI=F (2000–2006), and blind LBMA Spot Silver (1968–2000). 1x SLV long-only with 3M T-Bill cash parking. Descriptive quantitative research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:46 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Primary S4b (3.5×ATR)</span><span class="kpi-v">FLAT · 100% T-Bill</span></div><div class="kpi-row"><span class="kpi-k">Secondary S12 (Gold&gt;200)</span><span class="kpi-v tone-warn">FLAT · Next 50%</span></div><div class="kpi-row"><span class="kpi-k">S4b 20y (+TB / MDD)</span><span class="kpi-v tone-entry">+663% · -52.0% DD</span></div><div class="kpi-row"><span class="kpi-k">Macro Context (PIT)</span><span class="kpi-v">MIXED (1/2)</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#2563eb"></span>
+                <span class="cat-en">CRYPTO &amp; CYCLES</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">01</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./btc-cycle/">BTC Cycle Timing &amp; Execution Desk (v3.1 + Archetype A v2)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2027-01-01 (daily)">1d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-btc-cycle-0" title="Show methodology &amp; notes" onclick="toggleNote('note-btc-cycle-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">Archetype A v2 Execution (50W MA + Washout Tranches + Paper Ledger) · 5-Vote Continuous Scoring · 0% Repaint</div>
+                      <div class="action-line tone-entry">Archetype A v2: TRANCHE_1 (35% BTC / 65% Cash) · Phase: Green Accumulation · Core 5 Votes: 5 Bottom / 0 Top</div>
+                      <div class="tag-row"><span class="tag">Satellite (5%)</span><span class="tag">Archetype A v2</span><span class="tag">CoinMetrics</span><span class="tag">0% Repaint</span><span class="tag">Paper Ledger</span><span class="tag">Bilingual</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · 10:17 &amp; 14:37 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-03 10:17 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2027-01-01</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 14:38 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-btc-cycle-0" hidden>
+                      <div>BTC 4-year cycle framework upgraded with live Archetype A v2 execution (A3_BOTH: 50W MA + 2W confirm + 50% bear-rally cap + washout RSI&lt;=20 override, local sizer, forward paper ledger), built on 5 zero-repaint CoinMetrics votes (A4, B1, B4, B5, N9). Research &amp; mechanical tracking only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2027-01-01</b> · Last fetch: 2027-01-02 14:38 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">BTC Close</span><span class="kpi-v">$47,263</span></div><div class="kpi-row"><span class="kpi-k">Exec Arch A v2</span><span class="kpi-v tone-entry">TRANCHE_1 (35% BTC)</span></div><div class="kpi-row"><span class="kpi-k">v3.1 NetScore</span><span class="kpi-v tone-entry">+100.0 (pct 100%)</span></div><div class="kpi-row"><span class="kpi-k">Paper NAV (ITD)</span><span class="kpi-v tone-entry">+3.54%</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#0284c7"></span>
+                <span class="cat-en">CROSS-ASSET &amp; ROTATION</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">03</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./pt-regime/">Dual-Sleeve ETF Allocation &amp; Paper Desk (F6d)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-30 (monthly)">3d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-pt-regime-0" title="Show methodology &amp; notes" onclick="toggleNote('note-pt-regime-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">40% 10M-SMA (SPY/QQQ) · 60% 8-ETF InvVol Momentum (incl. XLE &amp; IBIT ≤10%) · 10% Deadband · SGOV Cash</div>
+                      <div class="action-line tone-entry">Signal 2026-11-30 -&gt; 2026-12 (REBALANCE) · 50% SGOV · 30% XLE · 20% SPY · Drift 100.0% · -0.05% · 2026-12-30</div>
+                      <div class="tag-row"><span class="tag">Core Engine (40%)</span><span class="tag">Yahoo US ETFs</span><span class="tag">2000–Present</span><span class="tag">10% Deadband</span><span class="tag">Forward Paper Ledger</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-02-01 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-30</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-01 09:01 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-pt-regime-0" hidden>
+                      <div>Part-time low-turnover US ETF allocation desk combining a 40% monthly 10M-SMA trend core (SPY/QQQ) with a 60% 8-ETF cross-asset inverse-volatility momentum sleeve (SPY, QQQ, EFA, GLD, TLT, IEF, XLE, IBIT hard-capped &lt;=10%), SGOV cash parking, a 10% rebalance deadband (~7.9 rebals/yr), an append-only forward paper ledger (inception 2026-11-30), and a browser-local IBKR share sizer. Descriptive research &amp; paper tracking only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-30</b> · Last fetch: 2027-01-01 09:01 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Active Weights (2026-12)</span><span class="kpi-v">50% SGOV · 30% XLE · 20% SPY</span></div><div class="kpi-row"><span class="kpi-k">27y Backtest (HK WHT)</span><span class="kpi-v tone-entry">9.41% CAGR · 0.92 Sh</span></div><div class="kpi-row"><span class="kpi-k">Ex-IBIT Floor / MDD</span><span class="kpi-v">8.88% · -15.5% MDD</span></div><div class="kpi-row"><span class="kpi-k">Paper MTD (2026-12)</span><span class="kpi-v tone-alert">-0.05% · 2026-12-30</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./ratio-rotation/">Ratio Rotation Strategy &amp; Forward Paper Ledger</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (monthly)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-ratio-rotation-1" title="Show methodology &amp; notes" onclick="toggleNote('note-ratio-rotation-1', this)">i</button>
+                      </div>
+                      <div class="card-sub">Core-14 Ratio-Matrix Rotation (Top 3 + Cash Filter) · Commodity/Gold 20y Z-Score Sleeve (Paper-Only) · US ETFs</div>
+                      <div class="action-line tone-entry">Signal 2026-12-31 -&gt; 2027-01 · Core: 33% VNQ · 33% XLE · 33% DBC · MeanRev: 43% XLE · 41% XLB · 16% GLD · 1-Way Turnover 67%</div>
+                      <div class="tag-row"><span class="tag">Satellite (15%)</span><span class="tag">Yahoo Finance</span><span class="tag">1990–Present</span><span class="tag">US ETFs</span><span class="tag">Forward Paper Ledger</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-02-01 09:00 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-01 09:01 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-ratio-rotation-1" hidden>
+                      <div>Mechanical monthly cross-asset ratio rotation (Core-14 Top 3 + 3/6/12m cash filter; 1990–present backtest + cost/slippage &amp; execution-lag sensitivity) paired with a Commodity/Gold 20-year Z-score mean-reversion sleeve (paper-only) and an immutable append-only forward paper ledger starting Dec 2026. Descriptive research &amp; paper tracking only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-01 09:01 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Core Allocation</span><span class="kpi-v">33% VNQ · 33% XLE · 33% DBC</span></div><div class="kpi-row"><span class="kpi-k">Core Backtest (1990+)</span><span class="kpi-v tone-entry">10.8% CAGR · 0.68 Sh</span></div><div class="kpi-row"><span class="kpi-k">MeanRev Sleeve</span><span class="kpi-v">43% XLE · 41% XLB · 16% GLD</span></div><div class="kpi-row"><span class="kpi-k">Paper MTD (2027-01)</span><span class="kpi-v tone-entry">+0.00% Core · 2027-01-01</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./revelio-turtle/">Revelio Turtle Strategy (US-Hybrid Cluster-Capped)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-revelio-turtle-2" title="Show methodology &amp; notes" onclick="toggleNote('note-revelio-turtle-2', this)">i</button>
+                      </div>
+                      <div class="card-sub">SPY / QQQ / GLDM / SLV (30% HK WHT) + 3042.HK · 20D/10D Dual-Stop · Cash-Only 0% Margin</div>
+                      <div class="action-line tone-hold">US-Hybrid Cash-Only Model (2026-12-31) · 2/5 Open (58.2% Exposure, Heat 1.22%) · Closest Breakout: SLV +11.9% (3.0 ATR)</div>
+                      <div class="tag-row"><span class="tag">Satellite (15%)</span><span class="tag">US ETFs + 3042.HK</span><span class="tag">Zero Look-Ahead</span><span class="tag">Cluster-Capped</span><span class="tag">Cash-Only 0% Margin</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:20 HKT (us-close)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:20 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:47 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-revelio-turtle-2" hidden>
+                      <div>Clean rebuild of the 5-asset Adapted Turtle breakout framework on HK-investable ETFs (SPY, QQQ, GLDM, SLV + SFC-authorized 3042.HK). Enforces 1.25% current-equity risk with correlation-cluster heat caps (Equities &lt;=2.5%, Metals &lt;=2.5%, Crypto &lt;=1.5%, Total &lt;=6.0%), 30% HK NRA US dividend WHT, and 0% margin cash-only mode. Descriptive research &amp; mechanical model tracking only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:47 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Model Posture</span><span class="kpi-v tone-hold">2/5 Open · 58% Exp</span></div><div class="kpi-row"><span class="kpi-k">Closest 20D High</span><span class="kpi-v">SLV +11.9% (3.0 ATR)</span></div><div class="kpi-row"><span class="kpi-k">2015–Now (Cash)</span><span class="kpi-v tone-entry">19.9% CAGR · -14.2% DD</span></div><div class="kpi-row"><span class="kpi-k">Native 2024+ (Cash)</span><span class="kpi-v tone-entry">16.6% CAGR · -10.9% DD</span></div></div>
+                </article></div>
+            </section>
+        </div>
+        <div class="part-block" id="panel-monitor" data-panel="monitor">
+          <div class="part-divider">
+            <span class="part-pill" style="background:#0d9488">MONITORS</span>
+            <span class="part-title">MARKET &amp; CYCLE MONITORS</span>
+            <span class="part-cnt">9</span>
+          </div>
+          <div class="part-sub">Descriptive macro, rates &amp; credit, breadth, volatility, secular valuation, real estate, and shadow watchlists (non-execution).</div>
+          
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#0d9488"></span>
+                <span class="cat-en">MACRO &amp; REGIMES</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">03</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./macro/">Macro Regime &amp; Leading Indicators Radar</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-macro-0" title="Show methodology &amp; notes" onclick="toggleNote('note-macro-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">US Business Cycle (INDPRO) &amp; Yield Curve (10Y–2Y) Core Pillars · 12 Early-Warning Canaries · Cross-Asset Context</div>
+                      <div class="action-line tone-alert">LATE-CYCLE EXPANSION &amp; CURVE FLATTENING (HEADWIND 0/2) · 2Y−EFFR +0.69%</div>
+                      <div class="tag-row"><span class="tag">FRED / DBnomics</span><span class="tag">Yahoo Finance</span><span class="tag">Strict PIT</span><span class="tag">Cross-Asset Context</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:13 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:13 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:47 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-macro-0" hidden>
+                      <div>Strictly Point-in-Time (PIT) macro regime and turning-point radar tracking US Industrial Production momentum, 10Y–2Y yield curve slope, front-end Fed cut pricing (2Y−EFFR), credit/copper/sector canaries, labor stress (Sahm/ICSA), and global liquidity. Macro research &amp; regime monitoring only, not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:47 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Macro Regime</span><span class="kpi-v tone-alert">HEADWIND 0/2</span></div><div class="kpi-row"><span class="kpi-k">INDPRO 3M Accel</span><span class="kpi-v tone-alert">+0.53pp (YoY +1.84%)</span></div><div class="kpi-row"><span class="kpi-k">10Y–2Y Slope</span><span class="kpi-v tone-alert">+0.23% (60d -0.24pp)</span></div><div class="kpi-row"><span class="kpi-k">Pivot Canaries</span><span class="kpi-v tone-warn">Growth 5/6 · Curve 0/6</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./rates-credit/">Fixed Income, Real Yields &amp; Credit Carry Desk</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-rates-credit-1" title="Show methodology &amp; notes" onclick="toggleNote('note-rates-credit-1', this)">i</button>
+                      </div>
+                      <div class="card-sub">US Yield Curve &amp; Fed Path · 10Y Real Yield (DFII10) &amp; Breakevens · HY OAS &amp; 35y HYG/IEF · Trend-Gated SGOV Upgrade &amp; HK QII Tax Lens</div>
+                      <div class="action-line tone-hold">HOLD SGOV (4.46%) · 0/5 Bonds Pass Trend @ 2026-12-31 · Front-end 2Y-EFFR +0.69% (Hawkish) · 10Y Real 2.90% (High Value &gt;=2%) · Closest flip: IEF (-0.65% vs 10M SMA)</div>
+                      <div class="tag-row"><span class="tag">FRED Rates &amp; HY OAS</span><span class="tag">DFII10 Real Yields</span><span class="tag">SGOV vs Duration</span><span class="tag">HK QII Tax Lens</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:18 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:18 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 19:18 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-rates-credit-1" hidden>
+                      <div>Dedicated fixed-income, real-yield, and credit-spread monitor guiding cash (SGOV) vs. duration (IEF/TLT), TIPS (TIP), and corporate credit (LQD/HYG). Combines US Treasury curve snapshots, 10Y real-yield decomposition (DFII10 + T10YIE), 35-year spliced HYG/IEF credit trend + FRED HY OAS, forward 12M regime tables, and a 25-year strictly causal bond-only cash-upgrade backtest with Hong Kong NRA QII tax considerations. Descriptive research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 19:18 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Bond Carry Stance</span><span class="kpi-v tone-hold">100% SGOV (4.46%)</span></div><div class="kpi-row"><span class="kpi-k">10Y Real / BE</span><span class="kpi-v tone-entry">2.90% Real · 2.20% BE</span></div><div class="kpi-row"><span class="kpi-k">Curve · Fed Path</span><span class="kpi-v tone-warn">10-2 +0.23% · 2Y-FF +0.69%</span></div><div class="kpi-row"><span class="kpi-k">HY OAS · HYG/IEF</span><span class="kpi-v">356 bps · Above 10M</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./opportunity-map/">Relative Opportunity Map (40-Asset Breadth Scanner)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (monthly)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-opportunity-map-2" title="Show methodology &amp; notes" onclick="toggleNote('note-opportunity-map-2', this)">i</button>
+                      </div>
+                      <div class="card-sub">40 HK-Investable Asset Classes &amp; Regions · 12-1m Risk-Adjusted Momentum · 5y Stretch &amp; 6m Tails · Market Breadth</div>
+                      <div class="action-line tone-warn">Scan 2026-12-31 · Regime: DEFENSIVE (7/40 &gt; 10m avg, 6th pctile) · Leaders: Oil, US Value, Energy eq · Laggards: Platinum, Silver, Euro</div>
+                      <div class="tag-row"><span class="tag">Breadth Radar (Non-Exec)</span><span class="tag">Yahoo Finance</span><span class="tag">1999–Present</span><span class="tag">40 Assets · Zero N/A</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Monthly · 1st 09:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-02-01 09:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-01 09:02 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-opportunity-map-2" hidden>
+                      <div>Broad cross-asset monthly breadth scanner ranking 40 HK-investable equity regions, sectors, REITs, bonds, commodities, crypto, and currencies. Re-homed from Cross-Asset into Macro &amp; Regimes (Option B) as a discovery &amp; breadth monitor rather than a duplicate execution sleeve. Descriptive research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-01 09:02 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Breadth Regime</span><span class="kpi-v tone-warn">Defensive · 7/40 (18%)</span></div><div class="kpi-row"><span class="kpi-k">Top Leaders (12-1m)</span><span class="kpi-v tone-entry">Oil · US Value · Energy eq</span></div><div class="kpi-row"><span class="kpi-k">Bottom Laggards</span><span class="kpi-v tone-alert">Platinum · Silver · Euro</span></div><div class="kpi-row"><span class="kpi-k">Top-1/3 Backtest (1999+)</span><span class="kpi-v tone-entry">9.8% CAGR · 0.65 Sh</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#7c3aed"></span>
+                <span class="cat-en">EQUITY &amp; MARKETS</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">02</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./vix-signal/">VIX Panic-Zone Monitor (VIX ≥ 40 → S&amp;P 500 Low &amp; Retest Risk)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-vix-signal-0" title="Show methodology &amp; notes" onclick="toggleNote('note-vix-signal-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">Hysteresis Episode Re-Arm (5 Closes &lt; 30) · Retest &amp; MAE60 Risk · Selloff-Matched Baselines · SPY View · Forward Ledger</div>
+                      <div class="action-line tone-hold">VIX settled — 60-session retest window still running · Last 2026-11-20 (27d ago)</div>
+                      <div class="tag-row"><span class="tag">Cboe VIX / VIX3M</span><span class="tag">Yahoo ^GSPC / SPY</span><span class="tag">Zero Look-Ahead</span><span class="tag">Bilingual</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:05 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:46 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-vix-signal-0" hidden>
+                      <div>Frames VIX intraday high &gt;= 40 as a panic zone with retest risk rather than a bottom call. Episodes end only after VIX closes &lt; 30 for 5 consecutive sessions. Research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:46 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">VIX Close / High</span><span class="kpi-v">17.69 / 19.47</span></div><div class="kpi-row"><span class="kpi-k">Signal State</span><span class="kpi-v tone-hold">POST_EVENT</span></div><div class="kpi-row"><span class="kpi-k">Last Episode</span><span class="kpi-v">2026-11-20 (27d)</span></div><div class="kpi-row"><span class="kpi-k">60d Retest / MAE</span><span class="kpi-v">13/15 · MAE -6.0%</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./china-equity-strength/">China Equity vs Bond Strength v2 (H00300 ÷ 930897)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-30 (daily)">3d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-china-equity-strength-1" title="Show methodology &amp; notes" onclick="toggleNote('note-china-equity-strength-1', this)">i</button>
+                      </div>
+                      <div class="card-sub">CSIndex Equity/Non-Pure Bond Fund Ratio (10%/70% Pct) · Full / Expanding / 5Y PIT Lenses · CSI 300 &amp; CSI 1000 20d Proxy</div>
+                      <div class="action-line tone-flat">Mid-Range Neutral · H00300÷930897 Full 58.7% · Exp PIT 58.7% · 5Y PIT 54.6% · 20d Mom: HS300 -2.9% / CSI1000 -6.4%</div>
+                      <div class="tag-row"><span class="tag">CSIndex H00300 / 930897</span><span class="tag">Option A · Zero Eastmoney</span><span class="tag">Full + Causal PIT</span><span class="tag">2008–Present</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Mon–Fri 22:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-04 22:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-30</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-01 22:31 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-china-equity-strength-1" hidden>
+                      <div>Tracks China equity vs non-pure bond fund relative strength (H00300 CSI 300 Total Return divided by 930897 CSI Non-Pure Bond Fund Index; strict T+1 no-ffill rule; &lt;=10% low / &gt;70% high percentile thresholds). Descriptive research &amp; regime monitoring only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-30</b> · Last fetch: 2027-01-01 22:31 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Ratio (H00300÷930897)</span><span class="kpi-v">2.672 (Full 58.7%)</span></div><div class="kpi-row"><span class="kpi-k">PIT Pct (Exp / 5Y)</span><span class="kpi-v">58.7% / 54.6%</span></div><div class="kpi-row"><span class="kpi-k">HS300 20d Proxy</span><span class="kpi-v">-2.94% (Mild Neg)</span></div><div class="kpi-row"><span class="kpi-k">CSI1000 20d Proxy</span><span class="kpi-v">-6.37% (Mild Neg)</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#d97706"></span>
+                <span class="cat-en">PRECIOUS METALS</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">02</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./metals-cycles/">Bullion Cycles &amp; Exhaustion Desk (Gold / Silver)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (daily)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-metals-cycles-0" title="Show methodology &amp; notes" onclick="toggleNote('note-metals-cycles-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">COMEX Bressert Cycles (DCL/ICL/YCL) · Stoch(40,10,10) Breaches · GVZ/VXSLV IV Stress · Cross-Metals Confluence</div>
+                      <div class="action-line tone-warn">Gold IC Wk 4.9 (EARLY) · Stoch K: Au 10.41 / Ag 4.63 · GC/SI 84.7 (5Y 55%)</div>
+                      <div class="tag-row"><span class="tag">Yahoo COMEX</span><span class="tag">Cboe VXSLV</span><span class="tag">LBMA 1971 Archive</span><span class="tag">Bilingual</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Daily · Tue–Sat 06:15 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-05 06:15 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 05:46 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-metals-cycles-0" hidden>
+                      <div>Unified Gold &amp; Silver bullion cycle monitor combining COMEX Bressert timing bands (with frozen 1971–2026 LBMA archive), rare weekly Stoch(40,10,10) K&lt;=12 deep-oversold breaches, and tactical GVZ/VXSLV 252d IV stress gauges. Descriptive research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 05:46 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">GC=F / SI=F</span><span class="kpi-v">$3,596.7 / $42.44</span></div><div class="kpi-row"><span class="kpi-k">Gold Bressert IC</span><span class="kpi-v">Wk 4.9 · Early Cycle</span></div><div class="kpi-row"><span class="kpi-k">Stoch(40) K≤12</span><span class="kpi-v tone-warn">Au 10.41 · Ag 4.63</span></div><div class="kpi-row"><span class="kpi-k">Tactical IV</span><span class="kpi-v">GVZ 66.7% · VXSLV 53.6%</span></div></div>
+                </article>
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./gold-valuation/">Secular Gold M2 &amp; Recurring S/R Valuation Model</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (weekly)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-gold-valuation-1" title="Show methodology &amp; notes" onclick="toggleNote('note-gold-valuation-1', this)">i</button>
+                      </div>
+                      <div class="card-sub">Chris Rutherglen M2 Scaling (1900–2035) · Debt/M2 Equilibrium Roadmap · Figure 6 Recurring S/R Zones</div>
+                      <div class="action-line tone-warn">Upper Secular Band (1.8x–2.5x) · Cycle-High $6,109 · Mid-Cycle $1,790 · Pos 52%</div>
+                      <div class="tag-row"><span class="tag">FRED M2SL / TCMDO</span><span class="tag">10Y Real Yield</span><span class="tag">Figure 6 S/R</span><span class="tag">Bilingual</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Weekly · Sat 08:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-09 08:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 08:30 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-gold-valuation-1" hidden>
+                      <div>Long-term secular valuation study scaling Gold against US M2 money supply (1.5%/yr supply growth discount), Debt/M2 equilibrium reversion, 10Y TIPS real yield, and Figure 6 recurring 3-year MA &amp; Mid-Cycle S/R band intersections. Weekly macro valuation lens only — not tactical trading advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 08:30 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Gold Spot (GC=F)</span><span class="kpi-v">$3,596.70</span></div><div class="kpi-row"><span class="kpi-k">Gold / Mid-Cycle</span><span class="kpi-v tone-warn">2.01x spot / 2.45x avg</span></div><div class="kpi-row"><span class="kpi-k">Gold / 3yr MA</span><span class="kpi-v">1.05x ($3,418 MA3)</span></div><div class="kpi-row"><span class="kpi-k">Debt / M2 · Real Yld</span><span class="kpi-v">5.10x · +2.90%</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#ea580c"></span>
+                <span class="cat-en">REAL ESTATE</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">01</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./hk-property/">Hong Kong Property Market Model</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-27 (weekly)">6d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-hk-property-0" title="Show methodology &amp; notes" onclick="toggleNote('note-hk-property-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">RVD RPI/RRI · Weekly Centaline CCL &amp; Momentum · 5 OLS Fair-Value Models · Real Rates, M1 &amp; Potential Supply</div>
+                      <div class="action-line tone-hold">RVD 2026-10 RPI 318.2 (FV 386.5 · Discount 17.7%) · CCL 157.81 (vs 52w MA +1.0%) · CCL-Bridged(2026-12) 315.1 (Discount 18.5%)</div>
+                      <div class="tag-row"><span class="tag">RVD / CenstatD</span><span class="tag">HKMA M1 &amp; EFBN</span><span class="tag">Centaline CCL</span><span class="tag">Housing Bureau PDF</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Weekly CCL (Fri 19:30) · Monthly Macro (2nd &amp; 28th HKT)</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-08 19:30 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-27</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 19:16 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-hk-property-0" hidden>
+                      <div>Authoritative Hong Kong residential macro &amp; valuation monitor featuring 12 interactive light-theme ECharts panels, 5 OLS regressions, and contemporaneous CCL-bridged RPI nowcast. Freshness allows 12d green / 16d amber to match Centaline CCL&#x27;s standard 7–10 day publication lag. Descriptive research only — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-27</b> · Last fetch: 2027-01-02 19:16 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">RPI (2026-10)</span><span class="kpi-v tone-entry">318.2 (YoY +7.9%)</span></div><div class="kpi-row"><span class="kpi-k">Model-1 (2026-10)</span><span class="kpi-v tone-alert">Discount 17.7% (FV 386.5)</span></div><div class="kpi-row"><span class="kpi-k">CCL (2026-12-27)</span><span class="kpi-v tone-entry">157.81 (52w +1.0%)</span></div><div class="kpi-row"><span class="kpi-k">Real Rate · M1</span><span class="kpi-v">+1.05% · M1 +10.4%</span></div></div>
+                </article></div>
+            </section>
+            <section class="cat-section">
+              <div class="cat-header">
+                <span class="cat-dot" style="background:#7c3aed"></span>
+                <span class="cat-en">WATCHLIST PORTFOLIOS</span>
+                <span class="cat-line"></span>
+                <span class="cat-cnt">01</span>
+              </div>
+              <div class="card-list">
+                <article class="study-card">
+                  <div class="card-main">
+                    <div class="card-top">
+                      <div class="card-title-wrap">
+                        <a class="card-title" href="./watchlist-portfolios/">Watchlist Shadow Portfolios (Hugo 60/40 &amp; CryptoCon 13)</a>
+                        <span class="fresh-badge badge-fresh" title="As of 2026-12-31 (weekly)">2d ago</span>
+                        <button type="button" class="info-btn" aria-expanded="false" aria-controls="note-watchlist-portfolios-0" title="Show methodology &amp; notes" onclick="toggleNote('note-watchlist-portfolios-0', this)">i</button>
+                      </div>
+                      <div class="card-sub">Non-Execution Shadow Trackers · Hugo 60/40 (30/31 Global EM+HALO vs AOR/VT/EEM) · CryptoCon 13 (US Tech/AI vs QQQ/SPY/SMH)</div>
+                      <div class="action-line tone-warn">Shadow Watchlist @ 2026-12-31 · Hugo 60/40: +0.29% ITD (2026-12 -0.39%, MDD -14.2%) · CryptoCon 13: -2.51% ITD (2026-12 +3.30%, MDD -25.5%) · Non-Execution</div>
+                      <div class="tag-row"><span class="tag">Shadow / Non-Execution</span><span class="tag">Yahoo Finance</span><span class="tag">Buy &amp; Hold</span><span class="tag">Drifted Attribution</span><span class="tag">43 Active Holdings</span></div>
+                      <div class="sched-row"><span class="sched-item">Planned: <b>Weekly · Sat 08:35 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Next: <b>2027-01-09 08:35 HKT</b></span><span class="sched-sep">·</span><span class="sched-item">Data as of: <b>2026-12-31</b></span><span class="sched-sep">·</span><span class="sched-item">Last fetch: <b>2027-01-02 08:31 HKT</b></span></div>
+                    </div>
+                    <div class="card-note" id="note-watchlist-portfolios-0" hidden>
+                      <div>Unified config-driven shadow tracker for third-party portfolios of research interest: Hugo 60/40 (Trader Ferg 2026-06-03 list) and CryptoCon 13 (2026-08-05 US tech/AI list). Fixed buy-and-hold from publication dates; zero look-ahead; strictly non-execution bookkeeping — not investment advice.</div>
+                      <div class="note-meta">Data as of: <b>2026-12-31</b> · Last fetch: 2027-01-02 08:31 HKT</div>
+                    </div>
+                  </div>
+                  <div class="card-right"><div class="kn-head">KEY NUMBERS</div><div class="kpi-row"><span class="kpi-k">Hugo 60/40 (ITD)</span><span class="kpi-v tone-entry">+0.29% (vs AOR +3.8pp)</span></div><div class="kpi-row"><span class="kpi-k">Hugo 2026-12 / MDD</span><span class="kpi-v tone-alert">-0.39% · MDD -14.2%</span></div><div class="kpi-row"><span class="kpi-k">CryptoCon 13 (ITD)</span><span class="kpi-v tone-alert">-2.51% (vs QQQ +4.9pp)</span></div><div class="kpi-row"><span class="kpi-k">CryptoCon 2026-12 / MDD</span><span class="kpi-v tone-entry">+3.30% · MDD -25.5%</span></div></div>
+                </article></div>
+            </section>
+        </div>
+
+  <footer>
+    <div class="subpaths">SUBPATHS: <a href="./portfolio/">/portfolio/</a><a href="./mtp-sepa/">/mtp-sepa/</a><a href="./gdx/">/gdx/</a><a href="./slv/">/slv/</a><a href="./btc-cycle/">/btc-cycle/</a><a href="./pt-regime/">/pt-regime/</a><a href="./ratio-rotation/">/ratio-rotation/</a><a href="./revelio-turtle/">/revelio-turtle/</a><a href="./macro/">/macro/</a><a href="./rates-credit/">/rates-credit/</a><a href="./opportunity-map/">/opportunity-map/</a><a href="./vix-signal/">/vix-signal/</a><a href="./china-equity-strength/">/china-equity-strength/</a><a href="./metals-cycles/">/metals-cycles/</a><a href="./gold-valuation/">/gold-valuation/</a><a href="./hk-property/">/hk-property/</a><a href="./watchlist-portfolios/">/watchlist-portfolios/</a></div>
+    <div>For personal research and systematic tracking only. Not investment advice.</div>
+  </footer>
+</div>
+<script>
+function toggleNote(id, btn){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var open = el.hasAttribute("hidden");
+  if(open){ el.removeAttribute("hidden"); btn.setAttribute("aria-expanded","true"); }
+  else{ el.setAttribute("hidden",""); btn.setAttribute("aria-expanded","false"); }
+}
+(function(){
+  var KEY = "portal_active_tab_v1";
+  var VALID = {execution:1, monitors:1, all:1};
+  var btns = document.querySelectorAll("#portal-tabs .ptab");
+  var pExec = document.getElementById("panel-execution");
+  var pMon = document.getElementById("panel-monitor");
+
+  function setTab(tab, persist){
+    if(!VALID[tab]) tab = "execution";
+    document.body.classList.toggle("mode-all", tab === "all");
+    if(pExec) pExec.classList.toggle("active", tab === "execution" || tab === "all");
+    if(pMon)  pMon.classList.toggle("active",  tab === "monitors"  || tab === "all");
+    btns.forEach(function(b){
+      var on = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if(persist){
+      try{ sessionStorage.setItem(KEY, tab); }catch(e){}
+      try{ history.replaceState(null, "", "#tab=" + tab); }catch(e){}
+    }
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab"), true); });
+  });
+
+  var initTab = "execution";
+  var m = (window.location.hash || "").match(/tab=(execution|monitors|all)/i);
+  if(m){
+    initTab = m[1].toLowerCase();
+  }else{
+    try{
+      var saved = sessionStorage.getItem(KEY);
+      if(saved && VALID[saved]) initTab = saved;
+    }catch(e){}
+  }
+  setTab(initTab, false);
+})();
+</script>
+</body>
+</html>
